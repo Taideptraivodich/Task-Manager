@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.VisualBasic;
 using TaskManager.Data;
 using TaskManager.Models;
 
@@ -15,14 +14,16 @@ public class TasksController : Controller
   }
   public async Task<IActionResult> Index()
   {
-    var task = await _db.Tasks.OrderBy(t => t.DueDate).ToListAsync();
-    return View(task);
+    var tasks = await _db.Tasks.OrderBy(t => t.DueDate).ToListAsync();
+    return View(tasks);
   }
+  [HttpGet]
   public IActionResult Create()
   {
     return View();
   }
   [HttpPost]
+  [ValidateAntiForgeryToken]
   public async Task<IActionResult> Create(TaskItem task)
   {
     if (!ModelState.IsValid)
@@ -30,8 +31,9 @@ public class TasksController : Controller
       return View(task);
     }
 
-    _db.Add(task);
+    _db.Tasks.Add(task);
     await _db.SaveChangesAsync();
+    TempData["Success"] = "Thêm thành công";
     return RedirectToAction("Index");
   }
 }
