@@ -33,7 +33,7 @@ public class TasksController : Controller
 
     _db.Tasks.Add(task);
     await _db.SaveChangesAsync();
-    TempData["Success"] = "Thêm thành công";
+    TempData["Success"] = $"Đã thêm công việc {@task.Title}";
     return RedirectToAction("Index");
   }
 }
