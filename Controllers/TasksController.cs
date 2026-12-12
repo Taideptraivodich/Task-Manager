@@ -36,4 +36,52 @@ public class TasksController : Controller
     TempData["Success"] = $"Đã thêm công việc {@task.Title}";
     return RedirectToAction("Index");
   }
+
+  [HttpGet]
+  public async Task<IActionResult> Edit(int id)
+  {
+    var taskDb = await _db.Tasks.FirstOrDefaultAsync(t => t.Id == id);
+    return View(taskDb);
+  }
+
+  [HttpPost]
+  [ValidateAntiForgeryToken]
+  public async Task<IActionResult> Edit(int id, TaskItem task)
+  {
+    var taskDb = await _db.Tasks.FirstOrDefaultAsync(t => t.Id == id);
+    if (taskDb == null)
+    {
+      return NotFound();
+    }
+    ;
+    if (!ModelState.IsValid)
+    {
+      return View(task);
+    }
+    ;
+
+    taskDb.Title = task.Title;
+    taskDb.Status = task.Status;
+    taskDb.DueDate = task.DueDate;
+
+    _db.Tasks.Update(taskDb);
+    await _db.SaveChangesAsync();
+    TempData["Success"] = $"Đã sửa công việc Id {taskDb.Id}";
+    return RedirectToAction("Index");
+  }
+
+  [HttpPost]
+  public async Task<IActionResult> Delete(int id)
+  {
+    var taskDb = await _db.Tasks.FirstOrDefaultAsync(t => t.Id == id);
+    if (taskDb == null)
+    {
+      return NotFound();
+    }
+    ;
+    _db.Tasks.Remove(taskDb);
+    await _db.SaveChangesAsync();
+    TempData["Danger"] = $"Đã xóa công việc {taskDb.Title}";
+    return RedirectToAction("Index");
+  }
 }

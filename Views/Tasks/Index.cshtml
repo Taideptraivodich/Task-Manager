@@ -12,10 +12,15 @@
 
 <div class="app-content">
   <div class="container-fluid">
-    @if (TempData["Success"] is string msg)
+    @if (TempData["Success"] is string sucssmsg)
     {
-      <div class="alert alert-success">@msg</div>
+      <div class="alert alert-success">@sucssmsg</div>
     }
+    @if (TempData["Danger"] is string dngermsg)
+    {
+      <div class="alert alert-danger">@dngermsg</div>
+    }
+
     <a asp-action="Create" class="btn btn-primary mb-3">
       <i class="bi bi-plus-lg"></i> Thêm công việc
     </a>
@@ -31,6 +36,7 @@
               <th>Tiêu đề</th>
               <th>Trạng thái</th>
               <th>Hạn chót</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
@@ -47,6 +53,13 @@
                 <td>@t.Title</td>
                 <td><span class="badge text-bg-@color">@t.Status</span></td>
                 <td>@(t.DueDate?.ToString("dd/MM/yyyy"))</td>
+                <td class="text-end">
+                  <a asp-action="Edit" asp-route-id="@t.Id" class="btn btn-sm btn-outline-primary">Sửa</a>
+                  <form asp-action="Delete" asp-route-id="@t.Id" method="post" class="d-inline"
+                        onsubmit="return confirm('Xóa công việc này ?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                  </form>
+                </td>
               </tr>
             }
           </tbody>
