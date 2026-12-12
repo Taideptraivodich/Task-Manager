@@ -1,0 +1,44 @@
+@model TaskManager.Models.TaskItem
+@{
+  ViewData["Title"] = "Thêm công việc";
+}
+
+<div class="app-content-header">
+  <div class="container-fluid">
+    <h3 class="mb-0">Thêm công việc</h3>
+  </div>
+</div>
+
+<div class="app-content">
+  <div class="container-fluid">
+    <div class="card" style="max-width: 640px">
+      <form asp-action="Create" method="post">
+        <div class="card-body">
+          <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+          <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+          </div>
+
+          <div class="mb-3">
+            <label asp-for="Status" class="form-label"></label>
+            <select asp-for="Status" class="form-select"
+                    asp-items="Html.GetEnumSelectList<TaskManager.Models.WorkStatus>()"></select>
+          </div>
+
+          <div class="mb-3">
+            <label asp-for="DueDate" class="form-label"></label>
+            <input asp-for="DueDate" type="date" class="form-control" />
+            <span asp-validation-for="DueDate" class="text-danger"></span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button type="submit" class="btn btn-primary">Lưu</button>
+          <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
