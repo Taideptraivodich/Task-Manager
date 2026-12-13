@@ -41,6 +41,11 @@ public class TasksController : Controller
   public async Task<IActionResult> Edit(int id)
   {
     var taskDb = await _db.Tasks.FirstOrDefaultAsync(t => t.Id == id);
+    if (taskDb == null)
+    {
+      return NotFound();
+    }
+
     return View(taskDb);
   }
 
@@ -53,24 +58,22 @@ public class TasksController : Controller
     {
       return NotFound();
     }
-    ;
     if (!ModelState.IsValid)
     {
       return View(task);
     }
-    ;
 
     taskDb.Title = task.Title;
     taskDb.Status = task.Status;
     taskDb.DueDate = task.DueDate;
 
-    _db.Tasks.Update(taskDb);
     await _db.SaveChangesAsync();
-    TempData["Success"] = $"Đã sửa công việc Id {taskDb.Id}";
+    TempData["Success"] = $"Đã sửa công việc {task.Title}";
     return RedirectToAction("Index");
   }
 
   [HttpPost]
+  [ValidateAntiForgeryToken]
   public async Task<IActionResult> Delete(int id)
   {
     var taskDb = await _db.Tasks.FirstOrDefaultAsync(t => t.Id == id);
@@ -78,7 +81,6 @@ public class TasksController : Controller
     {
       return NotFound();
     }
-    ;
     _db.Tasks.Remove(taskDb);
     await _db.SaveChangesAsync();
     TempData["Danger"] = $"Đã xóa công việc {taskDb.Title}";
