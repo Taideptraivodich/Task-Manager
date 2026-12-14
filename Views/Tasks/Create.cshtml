@@ -21,6 +21,13 @@
             <input asp-for="Title" class="form-control" />
             <span asp-validation-for="Title" class="text-danger"></span>
           </div>
+          <div class="mb-3">
+            <label asp-for="ProjectId" class="form-label">Dự án</label>
+            <select asp-for="ProjectId" class="form-select" asp-items="@ViewBag.Projects as SelectList">
+              <option value="">--Chọn dự án--</option>
+              <span asp-validation-for="ProjectId" class="text-danger"></span>
+            </select>
+          </div>
 
           <div class="mb-3">
             <label asp-for="Status" class="form-label"></label>

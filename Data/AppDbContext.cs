@@ -7,13 +7,16 @@ public class AppDbContext : DbContext
 {
   public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
   public DbSet<TaskItem> Tasks => Set<TaskItem>();
+  public DbSet<Project> Projects => Set<Project>();
 
   protected override void OnModelCreating(ModelBuilder modelBuilder)
   {
-    modelBuilder.Entity<TaskItem>().HasData(
-new TaskItem { Id = 1, Title = "Học Razor", Status = WorkStatus.Done, DueDate = new DateTime(2026, 12, 10) },
-new TaskItem { Id = 2, Title = "Làm trang Công việc", Status = WorkStatus.Doing, DueDate = new DateTime(2026, 12, 15) },
-new TaskItem { Id = 3, Title = "Thiết kế database", Status = WorkStatus.Todo }
-        );
+    base.OnModelCreating(modelBuilder);
+    modelBuilder
+      .Entity<Project>()
+      .HasMany(x => x.TaskItems)
+      .WithOne(x => x.Project)
+      .HasForeignKey(x => x.ProjectId)
+      .OnDelete(DeleteBehavior.Restrict);
   }
 }

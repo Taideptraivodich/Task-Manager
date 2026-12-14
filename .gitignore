@@ -3,6 +3,12 @@
 ##
 ## Get latest from `dotnet new gitignore`
 
+# setting files
+appsettings.json
+
+#csproj
+TaskManager.csproj
+
 # dotenv files
 .env
 

@@ -17,4 +17,6 @@ public class TaskItem
   public WorkStatus Status { get; set; }
   [Display(Name = "Hạn chót")]
   public DateTime? DueDate { get; set; }
+  public int? ProjectId { get; set; }
+  public Project? Project { get; set; }
 }

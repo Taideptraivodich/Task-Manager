@@ -1,0 +1,56 @@
+@model IEnumerable<TaskManager.Models.Project>
+  @{
+  ViewData["Title"] = "Dự án";
+  }
+
+  <div class="app-content-header">
+    <div class="container-fluid">
+      <h3 class="mb-0">Dự án</h3>
+    </div>
+  </div>
+
+  <div class="app-content">
+    <div class="container-fluid">
+      @if (TempData["Success"] is string ok)
+      {
+      <div class="alert alert-success">@ok</div>
+      }
+      @if (TempData["Success"] is string bad)
+      {
+      <div class="alert alert-success">@bad</div>
+      }
+      <a asp-action="Create" class="btn btn-primary mb-3">
+        <i class="bi bi-plus-lg"></i> Thêm dự án
+      </a>
+      <div class="card">
+        <div class="card-body p-0">
+          <table class="table table-stripted mb-0">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Tên dự án</th>
+                <th>Mô tả</th>
+              </tr>
+            </thead>
+            <tbody>
+              @foreach(var p in Model)
+              {
+              <tr>
+                <td>@p.Id</td>
+                <td>@p.Name</td>
+                <td>@p.Description</td>
+                <td class="text-end">
+                  <a asp-action="Edit" class="btn btn-outline-primary"></a>
+                  <form asp-action="Delete" method="post" class="d-inline"
+                    onsubmit="return confirm('Xóa dự án này ?');">
+                    <button type="submit" class="btn btn-outline-danger">Xóa</button>
+                  </form>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>

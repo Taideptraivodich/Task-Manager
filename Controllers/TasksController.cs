@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using TaskManager.Data;
 using TaskManager.Models;
@@ -14,12 +15,16 @@ public class TasksController : Controller
   }
   public async Task<IActionResult> Index()
   {
-    var tasks = await _db.Tasks.OrderBy(t => t.DueDate).ToListAsync();
+    var tasks = await _db.Tasks
+      .Include(t => t.Project)
+      .OrderBy(t => t.DueDate)
+      .ToListAsync();
     return View(tasks);
   }
   [HttpGet]
   public IActionResult Create()
   {
+    ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name");
     return View();
   }
   [HttpPost]
@@ -41,11 +46,13 @@ public class TasksController : Controller
   public async Task<IActionResult> Edit(int id)
   {
     var taskDb = await _db.Tasks.FirstOrDefaultAsync(t => t.Id == id);
+
     if (taskDb == null)
     {
       return NotFound();
     }
 
+    ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name", taskDb.ProjectId);
     return View(taskDb);
   }
 
@@ -60,6 +67,7 @@ public class TasksController : Controller
     }
     if (!ModelState.IsValid)
     {
+      ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name", taskDb.ProjectId);
       return View(task);
     }
 

@@ -1,0 +1,33 @@
+@model TaskManager.Models.Project
+@{
+ViewData["Title"] = "Thêm dự án";
+}
+
+<div class="app-content-header">
+  <div class="containter-fluid">
+    <h3 class="mb-0">Thêm dự án</h3>
+  </div>
+</div>
+<div class="app-content">
+  <div class="containter-fluid">
+    <div class="card" style="max-width: 640px;">
+      <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+          <label asp-for="Name" class="form-label"></label>
+          <input asp-for="Name" class="form-label"></input>
+          <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+          <label asp-for="Description" class="form-label"></label>
+          <textarea asp-for="Description" class="form-label" rows="3"></textarea>
+          <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div class="card-footer">
+          <button type="submit" class="btn btn-primary">Lưu</button>
+          <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
