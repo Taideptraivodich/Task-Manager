@@ -6,8 +6,7 @@
 # setting files
 appsettings.json
 
-#csproj
-TaskManager.csproj
+
 
 # dotenv files
 .env
