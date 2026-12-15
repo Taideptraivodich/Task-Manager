@@ -9,12 +9,10 @@ namespace TaskManager.Controllers;
 
 public class ProjectsController : Controller
 {
-  private readonly ILogger<ProjectsController> _LogError;
   private readonly AppDbContext _db;
-  public ProjectsController(AppDbContext db, ILogger<ProjectsController> LogError)
+  public ProjectsController(AppDbContext db)
   {
     _db = db;
-    _LogError = LogError;
   }
   public async Task<IActionResult> Index()
   {
@@ -106,9 +104,13 @@ public class ProjectsController : Controller
       }
       else
       {
-        Log.Error(innerEx.Message, "Có gì đó sai sai");
+        Log.Error(ex, "Lỗi khi xóa dự án {projectDb.Id}", id);
         TempData["Danger"] = $"Lỗi chưa xác định, vui lòng thử lại sau";
       }
+    }
+    finally
+    {
+      Log.CloseAndFlush();
     }
     return RedirectToAction("Index");
   }

@@ -12,8 +12,11 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Debug()
     .WriteTo.Console()
-    .WriteTo.File("/home/linux/Tai_workspace/My Project/Task-Manager/logs/myapp.txt", rollingInterval: RollingInterval.Day)
+    .WriteTo.File("logs/myapp.txt", rollingInterval: RollingInterval.Day)
     .CreateLogger();
+
+builder.Logging.ClearProviders();
+builder.Logging.AddSerilog();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
