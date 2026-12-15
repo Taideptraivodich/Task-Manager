@@ -22,6 +22,7 @@
       <a asp-action="Create" class="btn btn-primary mb-3">
         <i class="bi bi-plus-lg"></i> Thêm dự án
       </a>
+      <span>@ViewBag.Error</span>
       <div class="card">
         <div class="card-body p-0">
           <table class="table table-stripted mb-0">
@@ -33,7 +34,7 @@
               </tr>
             </thead>
             <tbody>
-              @foreach(var p in Model)
+              @foreach (var p in Model)
               {
               <tr>
                 <td>@p.Id</td>

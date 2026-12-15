@@ -33,6 +33,7 @@ public class TasksController : Controller
   {
     if (!ModelState.IsValid)
     {
+      ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name", task.ProjectId);
       return View(task);
     }
 
@@ -67,13 +68,14 @@ public class TasksController : Controller
     }
     if (!ModelState.IsValid)
     {
-      ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name", taskDb.ProjectId);
+      ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name", task.ProjectId);
       return View(task);
     }
 
     taskDb.Title = task.Title;
     taskDb.Status = task.Status;
     taskDb.DueDate = task.DueDate;
+    taskDb.ProjectId = task.ProjectId;
 
     await _db.SaveChangesAsync();
     TempData["Success"] = $"Đã sửa công việc {task.Title}";

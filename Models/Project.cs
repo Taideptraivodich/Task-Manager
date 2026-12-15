@@ -8,9 +8,11 @@ public class Project
 
   [Required(ErrorMessage = "Yêu cầu nhập tên dự án")]
   [StringLength(200, ErrorMessage = "Tên dự án không vượt quá 200 ký tự")]
+  [Display(Name = "Tên dự án")]
   public string Name { get; set; } = string.Empty;
 
   public ICollection<TaskItem>? TaskItems { get; set; }
 
-  public string Description { get; set; } = string.Empty;
+  [Display(Name = "Mô tả")]
+  public string? Description { get; set; } = string.Empty;
 }

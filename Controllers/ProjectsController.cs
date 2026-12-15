@@ -1,6 +1,4 @@
-using System.Text;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using TaskManager.Data;
 using TaskManager.Models;
@@ -9,7 +7,7 @@ namespace TaskManager.Controllers;
 
 public class ProjectsController : Controller
 {
-  public AppDbContext _db;
+  private readonly AppDbContext _db;
   public ProjectsController(AppDbContext db)
   {
     _db = db;
@@ -27,6 +25,7 @@ public class ProjectsController : Controller
   }
 
   [HttpPost]
+  [ValidateAntiForgeryToken]
   public async Task<IActionResult> Create(Project project)
   {
     if (!ModelState.IsValid)
@@ -36,6 +35,7 @@ public class ProjectsController : Controller
 
     _db.Projects.Add(project);
     await _db.SaveChangesAsync();
+    TempData["Success"] = $"Đã thêm công việc {@project.Name}";
     return RedirectToAction("Index");
   }
 
@@ -43,10 +43,15 @@ public class ProjectsController : Controller
   public async Task<IActionResult> Edit(int id)
   {
     var projectDb = await _db.Projects.FindAsync(id);
+    if (projectDb == null)
+    {
+      return NotFound();
+    }
     return View(projectDb);
   }
 
   [HttpPost]
+  [ValidateAntiForgeryToken]
   public async Task<IActionResult> Edit(Project project, int id)
   {
     var projectDb = await _db.Projects.FirstOrDefaultAsync(p => p.Id == id);
@@ -63,13 +68,16 @@ public class ProjectsController : Controller
 
     await _db.SaveChangesAsync();
 
+    TempData["Success"] = $"Đã sửa công việc {project.Name}";
     return RedirectToAction("Index");
   }
 
   [HttpPost]
+  [ValidateAntiForgeryToken]
   public async Task<IActionResult> Delete(int id)
   {
-    var projectDb = await _db.Projects.FirstOrDefaultAsync(p => p.Id == id);
+    var projectDb = await _db.Projects
+      .FirstOrDefaultAsync(p => p.Id == id);
     if (projectDb == null)
     {
       return NotFound();
@@ -78,10 +86,18 @@ public class ProjectsController : Controller
     {
       _db.Projects.Remove(projectDb);
       await _db.SaveChangesAsync();
+      TempData["Danger"] = $"Đã xóa công việc {@projectDb.Name}";
     }
     catch (DbUpdateException ex)
     {
-      TempData["Danger"] = $"Không thể xóa dự án {projectDb.Name} vì vẫn còn công việc tham chiếu đến dự án này!";
+      var tasks = await _db.Tasks
+        .Where(t => t.ProjectId == projectDb.Id)
+        .ToListAsync();
+      if (ex != null && ex.InnerException.ToString().Contains("The DELETE statement conflicted with the REFERENCE constraint"))
+      {
+
+        TempData["Danger"] = $"Không thể xóa, vì còn {tasks.Count} công việc đang được tham chiếu đến dự án này";
+      }
     }
     return RedirectToAction("Index");
   }
