@@ -3,6 +3,7 @@ using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using TaskManager.Data;
 using TaskManager.Models;
+using Serilog;
 
 namespace TaskManager.Controllers;
 
@@ -17,8 +18,8 @@ public class ProjectsController : Controller
   }
   public async Task<IActionResult> Index()
   {
-    var project = await _db.Projects.ToListAsync();
-    return View(project);
+    var projects = await _db.Projects.ToListAsync();
+    return View(projects);
   }
 
   [HttpGet]
@@ -87,10 +88,6 @@ public class ProjectsController : Controller
       return NotFound();
     }
 
-    var tasks = await _db.Tasks
-        .Where(t => t.ProjectId == projectDb.Id)
-        .CountAsync();
-
     try
     {
       _db.Projects.Remove(projectDb);
@@ -99,16 +96,18 @@ public class ProjectsController : Controller
     }
     catch (DbUpdateException ex)
     {
-      var InnerEx = ex.InnerException;
-      if (InnerEx is SqlException SqlEx && SqlEx.Number == 547)
+      var innerEx = ex.InnerException;
+      if (innerEx is SqlException sqlEx && sqlEx.Number == 547)
       {
+        var tasks = await _db.Tasks
+            .Where(t => t.ProjectId == projectDb.Id)
+            .CountAsync();
         TempData["Danger"] = $"Không thể xóa, do vẫn còn {tasks} công việc đang tham chiếu đến dự án này";
-        _LogError.LogError(InnerEx.ToString());
       }
       else
       {
+        Log.Error(innerEx.Message, "Có gì đó sai sai");
         TempData["Danger"] = $"Lỗi chưa xác định, vui lòng thử lại sau";
-        _LogError.LogError(InnerEx.ToString());
       }
     }
     return RedirectToAction("Index");

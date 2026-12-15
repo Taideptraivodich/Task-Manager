@@ -3,25 +3,17 @@ using TaskManager.Data;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
-Log.Logger = new LoggerConfiguration()
-  .MinimumLevel.Information()
-  .WriteTo.Console()
-  .WriteTo.File(
-"Logs/Logs-.txt",
-rollingInterval: RollingInterval.Day
-      )
-  .CreateLogger();
-builder.Host.ConfigureLogging(logging =>
-    {
-      builder.Logging.ClearProviders();
-      builder.Logging.AddConsole();
-    }
-    );
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<AppDbContext>(options =>
   options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
 );
+Log.Logger = new LoggerConfiguration()
+    .MinimumLevel.Debug()
+    .WriteTo.Console()
+    .WriteTo.File("/home/linux/Tai_workspace/My Project/Task-Manager/logs/myapp.txt", rollingInterval: RollingInterval.Day)
+    .CreateLogger();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
