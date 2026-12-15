@@ -1,8 +1,22 @@
 using Microsoft.EntityFrameworkCore;
 using TaskManager.Data;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
-
+Log.Logger = new LoggerConfiguration()
+  .MinimumLevel.Information()
+  .WriteTo.Console()
+  .WriteTo.File(
+"Logs/Logs-.txt",
+rollingInterval: RollingInterval.Day
+      )
+  .CreateLogger();
+builder.Host.ConfigureLogging(logging =>
+    {
+      builder.Logging.ClearProviders();
+      builder.Logging.AddConsole();
+    }
+    );
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<AppDbContext>(options =>

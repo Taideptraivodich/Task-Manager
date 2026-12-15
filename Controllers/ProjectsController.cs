@@ -8,10 +8,12 @@ namespace TaskManager.Controllers;
 
 public class ProjectsController : Controller
 {
+  private readonly ILogger<ProjectsController> _LogError;
   private readonly AppDbContext _db;
-  public ProjectsController(AppDbContext db)
+  public ProjectsController(AppDbContext db, ILogger<ProjectsController> LogError)
   {
     _db = db;
+    _LogError = LogError;
   }
   public async Task<IActionResult> Index()
   {
@@ -80,13 +82,15 @@ public class ProjectsController : Controller
     var projectDb = await _db.Projects
       .FirstOrDefaultAsync(p => p.Id == id);
 
-    var tasks = await _db.Tasks
-        .Where(t => t.ProjectId == projectDb.Id)
-        .CountAsync();
     if (projectDb == null)
     {
       return NotFound();
     }
+
+    var tasks = await _db.Tasks
+        .Where(t => t.ProjectId == projectDb.Id)
+        .CountAsync();
+
     try
     {
       _db.Projects.Remove(projectDb);
@@ -99,10 +103,12 @@ public class ProjectsController : Controller
       if (InnerEx is SqlException SqlEx && SqlEx.Number == 547)
       {
         TempData["Danger"] = $"Không thể xóa, do vẫn còn {tasks} công việc đang tham chiếu đến dự án này";
+        _LogError.LogError(InnerEx.ToString());
       }
       else
       {
-        TempData["Danger"] = $"Lỗi chưa xác định, vui lòng liên hệ kỹ thuật viên hỗ trợ, Chi tiết lỗi: {InnerEx}";
+        TempData["Danger"] = $"Lỗi chưa xác định, vui lòng thử lại sau";
+        _LogError.LogError(InnerEx.ToString());
       }
     }
     return RedirectToAction("Index");
