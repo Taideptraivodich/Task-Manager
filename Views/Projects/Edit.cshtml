@@ -5,23 +5,23 @@
 
 <div class="app-content-header">
   <div class="containter-fluid">
-    <h3 class="mb-0">Thêm dự án</h3>
+    <h3 class="mb-0">Sửa dự án</h3>
   </div>
 </div>
 <div class="app-content">
   <div class="containter-fluid">
     <div class="card" style="max-width: 640px;">
-      <form asp-action="Create" method="post">
+      <form asp-action="Edit" method="post">
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="Id" class="form-control" />
         <div class="mb-3">
-          chaoào chuú chaoào bacác noó khongông tuưự chuyeênển
           <div <label asp-for="Name" class="form-label"></label>
-            <input asp-for="Name" class="form-label"></input>
+            <input asp-for="Name" class="form-control"></input>
             <span asp-validation-for="Name" class="text-danger"></span>
           </div>
           <div class="mb-3">
             <label asp-for="Description" class="form-label"></label>
-            <textarea asp-for="Description" class="form-label" rows="3"></textarea>
+            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
             <span asp-validation-for="Description" class="text-danger"></span>
           </div>
           <div class="card-footer">

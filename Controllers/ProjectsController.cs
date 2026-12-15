@@ -1,4 +1,6 @@
+using System.Text;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using TaskManager.Data;
 using TaskManager.Models;
@@ -72,10 +74,15 @@ public class ProjectsController : Controller
     {
       return NotFound();
     }
-
-    _db.Projects.Remove(projectDb);
-    await _db.SaveChangesAsync();
-
+    try
+    {
+      _db.Projects.Remove(projectDb);
+      await _db.SaveChangesAsync();
+    }
+    catch (DbUpdateException ex)
+    {
+      TempData["Danger"] = $"Không thể xóa dự án {projectDb.Name} vì vẫn còn công việc tham chiếu đến dự án này!";
+    }
     return RedirectToAction("Index");
   }
 }

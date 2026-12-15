@@ -1,70 +1,72 @@
 @model IEnumerable<TaskManager.Models.TaskItem>
-@using TaskManager.Models
-@{
+  @using TaskManager.Models
+  @{
   ViewData["Title"] = "Công việc";
-}
+  }
 
-<div class="app-content-header">
-  <div class="container-fluid">
-    <h3 class="mb-0">Công việc</h3>
+  <div class="app-content-header">
+    <div class="container-fluid">
+      <h3 class="mb-0">Công việc</h3>
+    </div>
   </div>
-</div>
 
-<div class="app-content">
-  <div class="container-fluid">
-    @if (TempData["Success"] is string sucssmsg)
-    {
+  <div class="app-content">
+    <div class="container-fluid">
+      @if (TempData["Success"] is string sucssmsg)
+      {
       <div class="alert alert-success">@sucssmsg</div>
-    }
-    @if (TempData["Danger"] is string dngermsg)
-    {
+      }
+      @if (TempData["Danger"] is string dngermsg)
+      {
       <div class="alert alert-danger">@dngermsg</div>
-    }
+      }
 
-    <a asp-action="Create" class="btn btn-primary mb-3">
-      <i class="bi bi-plus-lg"></i> Thêm công việc
-    </a>
-    <div class="card">
-      <div class="card-header">
-        <h5 class="card-title">Danh sách</h5>
-      </div>
-      <div class="card-body p-0">
-        <table class="table table-striped mb-0">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Tiêu đề</th>
-              <th>Trạng thái</th>
-              <th>Hạn chót</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            @foreach (var t in Model)
-            {
+      <a asp-action="Create" class="btn btn-primary mb-3">
+        <i class="bi bi-plus-lg"></i> Thêm công việc
+      </a>
+      <div class="card">
+        <div class="card-header">
+          <h5 class="card-title">Danh sách</h5>
+        </div>
+        <div class="card-body p-0">
+          <table class="table table-striped mb-0">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Tiêu đề</th>
+                <th>Dự án</th>
+                <th>Trạng thái</th>
+                <th>Hạn chót</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @foreach (var t in Model)
+              {
               var color = t.Status switch
               {
-                WorkStatus.Done => "success",
-                WorkStatus.Doing => "primary",
-                _ => "secondary"
+              WorkStatus.Done => "success",
+              WorkStatus.Doing => "primary",
+              _ => "secondary"
               };
               <tr>
                 <td>@t.Id</td>
                 <td>@t.Title</td>
+                <td>@t.Project.Name</td>
                 <td><span class="badge text-bg-@color">@t.Status</span></td>
                 <td>@(t.DueDate?.ToString("dd/MM/yyyy"))</td>
                 <td class="text-end">
                   <a asp-action="Edit" asp-route-id="@t.Id" class="btn btn-sm btn-outline-primary">Sửa</a>
                   <form asp-action="Delete" asp-route-id="@t.Id" method="post" class="d-inline"
-                        onsubmit="return confirm('Xóa công việc này ?');">
+                    onsubmit="return confirm('Xóa công việc này ?');">
                     <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
                   </form>
                 </td>
               </tr>
-            }
-          </tbody>
-        </table>
+              }
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
-</div>

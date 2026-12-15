@@ -15,9 +15,9 @@
       {
       <div class="alert alert-success">@ok</div>
       }
-      @if (TempData["Success"] is string bad)
+      @if (TempData["Danger"] is string bad)
       {
-      <div class="alert alert-success">@bad</div>
+      <div class="alert alert-danger">@bad</div>
       }
       <a asp-action="Create" class="btn btn-primary mb-3">
         <i class="bi bi-plus-lg"></i> Thêm dự án
@@ -40,8 +40,8 @@
                 <td>@p.Name</td>
                 <td>@p.Description</td>
                 <td class="text-end">
-                  <a asp-action="Edit" class="btn btn-outline-primary"></a>
-                  <form asp-action="Delete" method="post" class="d-inline"
+                  <a asp-action="Edit" asp-route-Id="@p.Id" class="btn btn-outline-primary">Sửa</a>
+                  <form asp-action="Delete" asp-route-Id="@p.Id" method="post" class="d-inline"
                     onsubmit="return confirm('Xóa dự án này ?');">
                     <button type="submit" class="btn btn-outline-danger">Xóa</button>
                   </form>
