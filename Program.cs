@@ -1,22 +1,28 @@
 using Microsoft.EntityFrameworkCore;
 using TaskManager.Data;
 using Serilog;
+using Serilog.Events;
 
 var builder = WebApplication.CreateBuilder(args);
-
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<AppDbContext>(options =>
   options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
+
 );
 Log.Logger = new LoggerConfiguration()
-    .MinimumLevel.Debug()
-    .WriteTo.Console()
-    .WriteTo.File("logs/myapp.txt", rollingInterval: RollingInterval.Day)
-    .CreateLogger();
+  .MinimumLevel.Information()
+  .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
+  .WriteTo.Console()
+  .WriteTo.File(
+"Logs/Logs-.txt",
+rollingInterval: RollingInterval.Day)
+  .CreateLogger();
+Log.Information("Lời xin chào từ Serilog");
 
 builder.Logging.ClearProviders();
-builder.Logging.AddSerilog();
+builder.Host.UseSerilog();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -41,5 +47,11 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-
-app.Run();
+try
+{
+  app.Run();
+}
+finally
+{
+  Log.CloseAndFlush();
+}

@@ -16,8 +16,8 @@ public class ProjectsController : Controller
   }
   public async Task<IActionResult> Index()
   {
-    var projects = await _db.Projects.ToListAsync();
-    return View(projects);
+    var project = await _db.Projects.ToListAsync();
+    return View(project);
   }
 
   [HttpGet]
@@ -86,6 +86,7 @@ public class ProjectsController : Controller
       return NotFound();
     }
 
+
     try
     {
       _db.Projects.Remove(projectDb);
@@ -94,8 +95,8 @@ public class ProjectsController : Controller
     }
     catch (DbUpdateException ex)
     {
-      var innerEx = ex.InnerException;
-      if (innerEx is SqlException sqlEx && sqlEx.Number == 547)
+      var InnerEx = ex.InnerException;
+      if (InnerEx is SqlException SqlEx && SqlEx.Number == 547)
       {
         var tasks = await _db.Tasks
             .Where(t => t.ProjectId == projectDb.Id)
@@ -104,13 +105,9 @@ public class ProjectsController : Controller
       }
       else
       {
-        Log.Error(ex, "Lỗi khi xóa dự án {projectDb.Id}", id);
+        Log.Error(ex, "Lỗi khi xóa dự án {ProjectId}", id);
         TempData["Danger"] = $"Lỗi chưa xác định, vui lòng thử lại sau";
       }
-    }
-    finally
-    {
-      Log.CloseAndFlush();
     }
     return RedirectToAction("Index");
   }

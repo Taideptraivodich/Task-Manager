@@ -490,3 +490,13 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Configuration
+appsettings.json
+
+#EF Core Migrations
+Migrations/
+
+#Build
+bin/
+obj/
