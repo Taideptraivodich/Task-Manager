@@ -16,8 +16,8 @@ public class ProjectsController : Controller
   }
   public async Task<IActionResult> Index()
   {
-    var project = await _db.Projects.ToListAsync();
-    return View(project);
+    var projects = await _db.Projects.ToListAsync();
+    return View(projects);
   }
 
   [HttpGet]
@@ -95,8 +95,8 @@ public class ProjectsController : Controller
     }
     catch (DbUpdateException ex)
     {
-      var InnerEx = ex.InnerException;
-      if (InnerEx is SqlException SqlEx && SqlEx.Number == 547)
+      var innerEx = ex.InnerException;
+      if (innerEx is SqlException sqlEx && sqlEx.Number == 547)
       {
         var tasks = await _db.Tasks
             .Where(t => t.ProjectId == projectDb.Id)

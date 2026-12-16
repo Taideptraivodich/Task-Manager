@@ -18,9 +18,7 @@ Log.Logger = new LoggerConfiguration()
 "Logs/Logs-.txt",
 rollingInterval: RollingInterval.Day)
   .CreateLogger();
-Log.Information("Lời xin chào từ Serilog");
 
-builder.Logging.ClearProviders();
 builder.Host.UseSerilog();
 
 var app = builder.Build();
@@ -50,6 +48,10 @@ app.MapControllerRoute(
 try
 {
   app.Run();
+}
+catch (Exception ex)
+{
+  Log.Fatal(ex, "Lỗi app sập khi khởi động");
 }
 finally
 {
