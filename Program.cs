@@ -52,6 +52,7 @@ try
 catch (Exception ex)
 {
   Log.Fatal(ex, "Lỗi app sập khi khởi động");
+  throw;
 }
 finally
 {
