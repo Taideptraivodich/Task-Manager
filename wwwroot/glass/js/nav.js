@@ -8,7 +8,7 @@
     { view: "catalog", label: "Thêm dự án", url: "/Projects/Create" },
   ];
 
-  let path = location.pathname.toLowerCase();
+  const path = location.pathname.toLowerCase();
 
   function matches(url) {
     const u = url.toLowerCase();
@@ -25,11 +25,10 @@
   let syncing = false;
   //Lắng nghe sự kiện viewchange và chuyển trang
   workspace.addEventListener("viewchange", (event) => {
-    console.log("Đã lắng nghe sự kiện viewchange");
     if (syncing) return;
     const { view, subview } = event.detail;
     const target = pages.find((p) => p.view === view && p.label === subview);
-    if (target.url !== path) location.href = target.url;
+    if (target && target.url.toLowerCase() !== path) location.href = target.url;
   });
 
   //Sau khi chuyển trang thì các nút trên dock và submenu cũng phải sáng tương ứng
