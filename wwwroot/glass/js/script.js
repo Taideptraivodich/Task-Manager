@@ -658,37 +658,16 @@
   const submenuEdge = document.getElementById("sub-menu-edge");
   const groups = {
     home: [
-      ["Dashboard", "grid"],
-      ["Sales Reports", "chart"],
-      ["Product Reports", "box"],
-      ["Activity", "clock"],
+      ["Tổng quan", "grid"],
+      ["Reports", "chart"],
     ],
     sales: [
-      ["Orders", "cart"],
-      ["Create Order", "plus"],
-      ["Payments", "wallet"],
-      ["Returns", "return"],
-      ["Discounts", "tag"],
+      ["Công việc", "list"],
+      ["Thêm công việc", "plus"],
     ],
     catalog: [
-      ["Products", "box"],
-      ["Categories", "grid"],
-      ["Inventory", "layers"],
-      ["Stock Movements", "clock"],
-      ["Suppliers", "truck"],
-      ["Purchase Orders", "receipt"],
-    ],
-    customers: [
-      ["All Customers", "users"],
-      ["Segments", "layers"],
-    ],
-    admin: [
-      ["Team Members", "users"],
-      ["Roles & Permissions", "shield"],
-      ["Invitations", "mail"],
-      ["Notifications", "bell"],
-      ["Settings", "settings"],
-      ["Components", "layers"],
+      ["Dự án", "box"],
+      ["Thêm dự án", "plus"],
     ],
   };
   const selectedChildren = new Map();
