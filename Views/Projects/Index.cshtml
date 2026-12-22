@@ -1,57 +1,53 @@
 @model IEnumerable<TaskManager.Models.Project>
-  @{
+@{
   ViewData["Title"] = "Dự án";
+}
+
+<div class="toolbar">
+  <a asp-action="Create" class="btn btn-primary">
+    <img class="ui-icon" src="~/glass/images/icons/plus.svg" alt="">Thêm công việc
+  </a>
+</div>
+<section class="glass-card table-shell" aria-label="Công việc">
+  @if (!Model.Any())
+  {
+    <div class="empty-state">
+      <img class="ui-icon" src="~/glass/images/icons/list.svg" alt="">
+      <h3>Chưa có bảng công việc nào</h3>
+      <p>Bấm "Thêm công việc" để tạo công việc đầu tiên.</p>
+    </div>
   }
+  else
+  {
+    <div class="table-scroll" role="region" aria-label="Danh sách công " tabindex="0">
+      <table class="data-table has-action-column" style="min-width:680px;">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Tên dự án</th>
+            <th>Mô tả</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @foreach (var p in Model)
+          {
+            <tr>
+              <td>@p.Id</td>
+              <td>@p.Name</td>
+              <td>@p.Description</td>
+              <td class="text-end">
+                <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary">Sửa</a>
+                <form asp-action="Delete" asp-route-id="@p.Id" method="post" class="d-inline"
+                      onsubmit="return confirm('Xóa dự án này ?');">
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                </form>
+              </td>
+            </tr>
+          }
+        </tbody>
 
-  <div class="app-content-header">
-    <div class="container-fluid">
-      <h3 class="mb-0">Dự án</h3>
+      </table>
     </div>
-  </div>
-
-  <div class="app-content">
-    <div class="container-fluid">
-      @if (TempData["Success"] is string ok)
-      {
-      <div class="alert alert-success">@ok</div>
-      }
-      @if (TempData["Danger"] is string bad)
-      {
-      <div class="alert alert-danger">@bad</div>
-      }
-      <a asp-action="Create" class="btn btn-primary mb-3">
-        <i class="bi bi-plus-lg"></i> Thêm dự án
-      </a>
-      <span>@ViewBag.Error</span>
-      <div class="card">
-        <div class="card-body p-0">
-          <table class="table table-stripted mb-0">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Tên dự án</th>
-                <th>Mô tả</th>
-              </tr>
-            </thead>
-            <tbody>
-              @foreach (var p in Model)
-              {
-              <tr>
-                <td>@p.Id</td>
-                <td>@p.Name</td>
-                <td>@p.Description</td>
-                <td class="text-end">
-                  <a asp-action="Edit" asp-route-Id="@p.Id" class="btn btn-outline-primary">Sửa</a>
-                  <form asp-action="Delete" asp-route-Id="@p.Id" method="post" class="d-inline"
-                    onsubmit="return confirm('Xóa dự án này ?');">
-                    <button type="submit" class="btn btn-outline-danger">Xóa</button>
-                  </form>
-                </td>
-              </tr>
-              }
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
+  }
+</section>

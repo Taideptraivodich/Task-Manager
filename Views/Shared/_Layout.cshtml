@@ -172,8 +172,23 @@
                     </main>
                     <p class="visually-hidden" id="navigation-status" role="status" aria-live="polite"></p>
                   </div>
-                  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
-
+                  <div class="toast-stack" id="toast-stack" aria-live="polite">
+                    @if (TempData["Success"] is string ok)
+                    {
+                      <div class="toast glass-popover" role="status">
+                        <img class="ui-icon" src="~/glass/images/icons/check.svg" /> <span>@ok</span>
+                      </div>
+                    }
+                    @if (TempData["Danger"] is string bad)
+                    {
+                      <div class="toast glass-popover error" role="alert">
+                        <img class="ui-icon" src="~/glass/images/icons/ban.svg" /> <span>@bad</span>
+                      </div>
+                    }
+                  </div>
+                  <script>
+                      setTimeout(() => document.querySelectorAll('#toast-stack .toast').forEach(t => t.remove()), 4500);
+                  </script>
                   <script src="https://cdn.jsdelivr.net/npm/@@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
                   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"></script>
                   <script src="~/glass/js/script.js" defer></script>

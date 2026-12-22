@@ -1,34 +1,41 @@
 @model TaskManager.Models.Project
 @{
-  ViewData["Title"] = "Sửa dự án";
+ViewData["Title"] = "Sửa dự án";
 }
+<form asp-action="Edit" asp-route-id="Id" method="post">
+  <section class="form-sheet">
+    <header class="form-section-head">
+      <span class="form-section-icon">
+        <img class="ui-icon" src="~/glass/images/icons/edit.svg" alt="">
+      </span>
+      <div>
+        <h3>Sửa dự án</h3>
+        <p>Sửa tên dự án hoặc mô tả.</p>
+      </div>
+    </header>
+    <div asp-validation-summary="ModelOnly" class="form-error"></div>
 
-<div class="app-content-header">
-  <div class="containter-fluid">
-    <h3 class="mb-0">Sửa dự án</h3>
-  </div>
-</div>
-<div class="app-content">
-  <div class="containter-fluid">
-    <div class="card" style="max-width: 640px;">
-      <form asp-action="Edit" method="post">
-        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-        <input type="hidden" asp-for="Id" class="form-control" />
-        <div class="mb-3">
-          <div <label asp-for="Name" class="form-label"></label>
-            <input asp-for="Name" class="form-control"></input>
-            <span asp-validation-for="Name" class="text-danger"></span>
-          </div>
-          <div class="mb-3">
-            <label asp-for="Description" class="form-label"></label>
-            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
-            <span asp-validation-for="Description" class="text-danger"></span>
-          </div>
-          <div class="card-footer">
-            <button type="submit" class="btn btn-primary">Lưu</button>
-            <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
-          </div>
-        </form>
+    <input asp-for="Id" type="hidden" />
+    <div class="form-grid">
+      <div class="form-field full">
+        <label asp-for="Name"></label>
+        <div class="control-wrap">
+          <input asp-for="Name" />
+        </div>
+        <span asp-validation-for="Name" class="form-error"></span>
+      </div>
+      <div class="form-field full">
+        <label asp-for="Description"></label>
+        <div class="control-wrap">
+          <textarea asp-for="Description" rows="3"></textarea>
+        </div>
+        <span asp-validation-for="Description" class="form-error"></span>
       </div>
     </div>
-  </div>/
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Sửa</button>
+      <a asp-action="Index" class="btn">Hủy</a>
+    </div>
+  </section>
+</form>
