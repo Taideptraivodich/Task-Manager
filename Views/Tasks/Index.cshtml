@@ -47,16 +47,19 @@
               <td>@t.Project?.Name</td>
               <td><span class="badge @color"><i class="status-dot" aria-hidden="true"></i>@text</span></td>
               <td>@(t.DueDate?.ToString("dd/MM/yyyy"))</td>
-              <td class="text-end">
-                <a asp-action="Edit" asp-route-id="@t.Id" class="icon-btn" title="Sửa" aria-label="Sửa">
-                  <img class="ui-icon" src="~/glass/images/icons/edit.svg" alt="">
-                </a>
-                <form asp-action="Delete" asp-route-id="@t.Id" method="post"
-                      onsubmit="return confirm('Xóa công việc này ?');">
-                  <button type="submit" class="icon-btn danger" title="Xóa" aria-label="Xóa">
-                    <img class="ui-icon" src="~/glass/images/icons/trash.svg" alt="">
-                  </button>
-                </form>
+              <td>
+                <div class="row-actions">
+                  <a asp-action="Edit" asp-route-id="@t.Id" class="icon-btn" title="Sửa" aria-label="Sửa">
+                    <img class="ui-icon" src="~/glass/images/icons/edit.svg" alt="">
+                  </a>
+                  <form asp-action="Delete" asp-route-id="@t.Id" method="post"
+                        onsubmit="return confirm('Xóa công việc này ?');">
+                    <button type="submit" class="icon-btn danger" title="Xóa" aria-label="Xóa">
+                      <img class="ui-icon" src="~/glass/images/icons/trash.svg" alt="">
+                    </button>
+                  </form>
+                </div>
+
               </td>
             </tr>
           }

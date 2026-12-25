@@ -33,11 +33,13 @@ public class TasksController : Controller
   {
     if (!ModelState.IsValid)
     {
+      ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name");
       return View(task);
     }
 
     _db.Tasks.Add(task);
     await _db.SaveChangesAsync();
+
     TempData["Success"] = $"Đã thêm công việc {@task.Title}";
     return RedirectToAction("Index");
   }
@@ -52,7 +54,7 @@ public class TasksController : Controller
       return NotFound();
     }
 
-    ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name", taskDb.ProjectId);
+    ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name");
     return View(taskDb);
   }
 
@@ -67,7 +69,7 @@ public class TasksController : Controller
     }
     if (!ModelState.IsValid)
     {
-      ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name", taskDb.ProjectId);
+      ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name");
       return View(task);
     }
 
