@@ -1,9 +1,8 @@
-@using Microsoft.AspNetCore.Mvc;
 @model TaskManager.Models.TaskItem
 @{
   ViewData["Title"] = "Sửa công việc";
 }
-<form asp-action="Edit" asp-route-id="Id" method="post">
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
   <section class="form-sheet">
     <header class="form-section-head">
       <span class="form-section-icon">
@@ -16,7 +15,6 @@
     </header>
     <div asp-validation-summary="ModelOnly" class="form-error"></div>
 
-    <input type="hidden" asp-for="Id" />
     <div class="form-grid">
       <div class="form-field full">
         <label asp-for="Title"></label>

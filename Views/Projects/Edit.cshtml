@@ -1,8 +1,8 @@
 @model TaskManager.Models.Project
 @{
-ViewData["Title"] = "Sửa dự án";
+  ViewData["Title"] = "Sửa dự án";
 }
-<form asp-action="Edit" asp-route-id="Id" method="post">
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
   <section class="form-sheet">
     <header class="form-section-head">
       <span class="form-section-icon">
@@ -15,7 +15,6 @@ ViewData["Title"] = "Sửa dự án";
     </header>
     <div asp-validation-summary="ModelOnly" class="form-error"></div>
 
-    <input asp-for="Id" type="hidden" />
     <div class="form-grid">
       <div class="form-field full">
         <label asp-for="Name"></label>
@@ -34,7 +33,7 @@ ViewData["Title"] = "Sửa dự án";
     </div>
 
     <div class="form-actions">
-      <button type="submit" class="btn btn-primary">Sửa</button>
+      <button type="submit" class="btn btn-primary">Lưu</button>
       <a asp-action="Index" class="btn">Hủy</a>
     </div>
   </section>

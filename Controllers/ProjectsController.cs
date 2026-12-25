@@ -54,7 +54,7 @@ public class ProjectsController : Controller
 
   [HttpPost]
   [ValidateAntiForgeryToken]
-  public async Task<IActionResult> Edit(Project project, int id)
+  public async Task<IActionResult> Edit(Project project, [FromRoute] int id)
   {
     var projectDb = await _db.Projects.FirstOrDefaultAsync(p => p.Id == id);
     if (projectDb == null)

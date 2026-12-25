@@ -5,21 +5,21 @@
 
 <div class="toolbar">
   <a asp-action="Create" class="btn btn-primary">
-    <img class="ui-icon" src="~/glass/images/icons/plus.svg" alt="">Thêm công việc
+    <img class="ui-icon" src="~/glass/images/icons/plus.svg" alt="">Thêm dự án
   </a>
 </div>
-<section class="glass-card table-shell" aria-label="Công việc">
+<section class="glass-card table-shell" aria-label="Dự án">
   @if (!Model.Any())
   {
     <div class="empty-state">
       <img class="ui-icon" src="~/glass/images/icons/list.svg" alt="">
-      <h3>Chưa có bảng công việc nào</h3>
-      <p>Bấm "Thêm công việc" để tạo công việc đầu tiên.</p>
+      <h3>Chưa có bảng dự án nào</h3>
+      <p>Bấm "Thêm dự án" để tạo dự án đầu tiên.</p>
     </div>
   }
   else
   {
-    <div class="table-scroll" role="region" aria-label="Danh sách công " tabindex="0">
+    <div class="table-scroll" role="region" aria-label="Danh sách dự án" tabindex="0">
       <table class="data-table has-action-column" style="min-width:680px;">
         <thead>
           <tr>
@@ -37,11 +37,15 @@
               <td>@p.Name</td>
               <td>@p.Description</td>
               <td class="text-end">
-                <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary">Sửa</a>
-                <form asp-action="Delete" asp-route-id="@p.Id" method="post" class="d-inline"
-                      onsubmit="return confirm('Xóa dự án này ?');">
-                  <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                <a asp-action="Edit" asp-route-id="@p.Id" class="icon-btn" title="Sửa" aria-label="Sửa">
+                  <img class="ui-icon" src="~/glass/images/icons/edit.svg" alt="">
+                </a>
+                <form asp-action="Delete" asp-route-id="@p.Id" method="post" onsubmit="return confirm('Xóa dự án này ?');">
+                  <button type="submit" class="icon-btn danger" title="Xóa" aria-label="Xóa">
+                    <img class="ui-icon" src="~/glass/images/icons/trash.svg" alt="">
+                  </button>
                 </form>
+
               </td>
             </tr>
           }
