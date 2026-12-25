@@ -33,12 +33,13 @@ public class TasksController : Controller
   {
     if (!ModelState.IsValid)
     {
-      ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name", task.ProjectId);
+      ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name");
       return View(task);
     }
 
     _db.Tasks.Add(task);
     await _db.SaveChangesAsync();
+
     TempData["Success"] = $"Đã thêm công việc {@task.Title}";
     return RedirectToAction("Index");
   }
@@ -53,13 +54,13 @@ public class TasksController : Controller
       return NotFound();
     }
 
-    ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name", taskDb.ProjectId);
+    ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name");
     return View(taskDb);
   }
 
   [HttpPost]
   [ValidateAntiForgeryToken]
-  public async Task<IActionResult> Edit(int id, TaskItem task)
+  public async Task<IActionResult> Edit([FromRoute] int id, TaskItem task)
   {
     var taskDb = await _db.Tasks.FirstOrDefaultAsync(t => t.Id == id);
     if (taskDb == null)
@@ -68,7 +69,7 @@ public class TasksController : Controller
     }
     if (!ModelState.IsValid)
     {
-      ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name", task.ProjectId);
+      ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name");
       return View(task);
     }
 
