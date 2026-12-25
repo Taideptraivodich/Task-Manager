@@ -33,7 +33,6 @@ public class TasksController : Controller
   {
     if (!ModelState.IsValid)
     {
-      ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name", task.ProjectId);
       return View(task);
     }
 
@@ -59,7 +58,7 @@ public class TasksController : Controller
 
   [HttpPost]
   [ValidateAntiForgeryToken]
-  public async Task<IActionResult> Edit(int id, TaskItem task)
+  public async Task<IActionResult> Edit([FromRoute] int id, TaskItem task)
   {
     var taskDb = await _db.Tasks.FirstOrDefaultAsync(t => t.Id == id);
     if (taskDb == null)
@@ -68,7 +67,7 @@ public class TasksController : Controller
     }
     if (!ModelState.IsValid)
     {
-      ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name", task.ProjectId);
+      ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name", taskDb.ProjectId);
       return View(task);
     }
 
