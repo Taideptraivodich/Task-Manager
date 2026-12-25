@@ -1,7 +1,6 @@
 (() => {
   const pages = [
     { view: "home", label: "Tổng quan", url: "/" },
-    { view: "home", label: "Reports", url: "/Reports" },
     { view: "sales", label: "Công việc", url: "/Tasks" },
     { view: "sales", label: "Thêm công việc", url: "/Tasks/Create" },
     { view: "catalog", label: "Dự án", url: "/Projects" },

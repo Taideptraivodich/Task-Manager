@@ -657,10 +657,7 @@
   const submenuLiquidEdge = document.getElementById("sub-menu-liquid-edge");
   const submenuEdge = document.getElementById("sub-menu-edge");
   const groups = {
-    home: [
-      ["Tổng quan", "grid"],
-      ["Reports", "chart"],
-    ],
+    home: [["Tổng quan", "grid"]],
     sales: [
       ["Công việc", "list"],
       ["Thêm công việc", "plus"],
