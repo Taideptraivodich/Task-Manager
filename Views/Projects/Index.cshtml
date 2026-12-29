@@ -1,4 +1,4 @@
-@model IEnumerable<TaskManager.Models.Project>
+@model TaskManager.Models.PagedResult<TaskManager.Models.Project>
 @{
   ViewData["Title"] = "Dự án";
 }
@@ -8,18 +8,18 @@
     <img class="ui-icon" src="~/glass/images/icons/plus.svg" alt="">Thêm dự án
   </a>
 </div>
-<section class="glass-card table-shell" aria-label="Dự án">
-  @if (!Model.Any())
+<section class="glass-card table-shell paginated-panel" aria-label="Dự án">
+  @if (!Model.Items.Any())
   {
     <div class="empty-state">
       <img class="ui-icon" src="~/glass/images/icons/list.svg" alt="">
-      <h3>Chưa có bảng dự án nào</h3>
+      <h3>Chưa có dự án nào</h3>
       <p>Bấm "Thêm dự án" để tạo dự án đầu tiên.</p>
     </div>
   }
   else
   {
-    <div class="table-scroll" role="region" aria-label="Danh sách dự án" tabindex="0">
+    <div class="table-scroll paginated-scroll" role="region" aria-label="Danh sách dự án" tabindex="0">
       <table class="data-table has-action-column" style="min-width:680px;">
         <thead>
           <tr>
@@ -30,7 +30,7 @@
           </tr>
         </thead>
         <tbody>
-          @foreach (var p in Model)
+          @foreach (var p in Model.Items)
           {
             <tr>
               <td>@p.Id</td>
@@ -52,8 +52,8 @@
             </tr>
           }
         </tbody>
-
       </table>
     </div>
+    <partial name="_Pager" class="Model" />
   }
 </section>

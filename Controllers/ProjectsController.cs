@@ -14,10 +14,11 @@ public class ProjectsController : Controller
   {
     _db = db;
   }
-  public async Task<IActionResult> Index()
+  public async Task<IActionResult> Index(int page = 1)
   {
-    var projects = await _db.Projects.ToListAsync();
-    return View(projects);
+    var projects = _db.Projects.AsQueryable();
+    var result = await PagedResult<Project>.CreateAsync(projects, page, 5);
+    return View(result);
   }
 
   [HttpGet]

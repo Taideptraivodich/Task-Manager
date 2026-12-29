@@ -1,26 +1,66 @@
-@model IEnumerable<TaskManager.Models.TaskItem>
+@model TaskManager.Models.PagedResult<TaskManager.Models.TaskItem>
 @using TaskManager.Models
 @{
   ViewData["Title"] = "Công việc";
+  var search = ViewBag.Search as string;
+  var status = ViewBag.Status as WorkStatus?;
+  var hasFilter = !string.IsNullOrEmpty(Context.Request.Query["search"]) || status != null ||
+  !string.IsNullOrEmpty(Context.Request.Query["projectId"]);
+
+  var StatusOptions = new[]
+  {
+  (value: WorkStatus.Todo, text: "Cần làm"),
+  (value: WorkStatus.Doing, text: "Đang làm"),
+  (value: WorkStatus.Done, text: "Đã làm"),
+  };
 }
 
-<div class="toolbar">
+<form asp-action="Index" method="get" class="toolbar">
   <a asp-action="Create" class="btn btn-primary">
     <img class="ui-icon" src="~/glass/images/icons/plus.svg" alt="">Thêm công việc
   </a>
-</div>
-<section class="glass-card table-shell" aria-label="Công việc">
-  @if (!Model.Any())
+  <div class="select-field">
+    <label for="filter-project">Dự án</label>
+    <select id="filter-project" name="projectId" asp-items="@ViewBag.Projects as SelectList">
+      <option value="">Tất cả</option>
+    </select>
+  </div>
+  <div class="select-field">
+    <label for="filter-project">Trạng thái</label>
+    <select id="filter-project" name="status">
+      <option value="">Tất cả</option>
+      @foreach (var o in StatusOptions)
+      {
+        <option value="@o.value" selected="@(o.value == status)">@o.text</option>
+      }
+    </select>
+  </div>
+  <button type="submit" class="btn">Lọc</button>
+  @if (hasFilter)
+  {
+    <a asp-action="Index" class="btn">Hủy lọc</a>
+  }
+</form>
+<section class="glass-card table-shell paginated-panel" aria-label="Công việc">
+  @if (!Model.Items.Any() && hasFilter)
   {
     <div class="empty-state">
       <img class="ui-icon" src="~/glass/images/icons/list.svg" alt="">
-      <h3>Chưa có bảng công việc nào</h3>
+      <h3>Không tìm thấy công việc phù hợp</h3>
+      <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Hủy lọc</a>
+    </div>
+  }
+  else if (!Model.Items.Any())
+  {
+    <div class="empty-state">
+      <img class="ui-icon" src="~/glass/images/icons/list.svg" alt="">
+      <h3>Chưa có công việc nào</h3>
       <p>Bấm "Thêm công việc" để tạo công việc đầu tiên.</p>
     </div>
   }
   else
   {
-    <div class="table-scroll" role="region" aria-label="Danh sách công việc" tabindex="0">
+    <div class="table-scroll paginated-scroll" role="region" aria-label="Danh sách công việc" tabindex="0">
       <table class="data-table has-action-column" style="min-width:680px;">
         <thead>
           <tr>
@@ -33,7 +73,7 @@
           </tr>
         </thead>
         <tbody>
-          @foreach (var t in Model)
+          @foreach (var t in Model.Items)
           {
             var (color, text) = t.Status switch
             {
@@ -64,8 +104,8 @@
             </tr>
           }
         </tbody>
-
       </table>
     </div>
+    <partial name="_Pager" class="Model" />
   }
 </section>

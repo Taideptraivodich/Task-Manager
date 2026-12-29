@@ -13,13 +13,28 @@ public class TasksController : Controller
   {
     _db = db;
   }
-  public async Task<IActionResult> Index()
+  public async Task<IActionResult> Index(WorkStatus? status, int? projectId, string? search, int page = 1)
   {
-    var tasks = await _db.Tasks
+    var tasks = _db.Tasks
       .Include(t => t.Project)
       .OrderBy(t => t.DueDate)
-      .ToListAsync();
-    return View(tasks);
+      .AsQueryable();
+    if (!string.IsNullOrEmpty(search))
+    {
+      tasks = tasks.Where(t => t.Title.Contains(search));
+    }
+    if (status.HasValue)
+    {
+      tasks = tasks.Where(t => t.Status == status);
+    }
+    if (projectId.HasValue)
+    {
+      tasks = tasks.Where(t => t.ProjectId == projectId);
+    }
+    var result = await PagedResult<TaskItem>.CreateAsync(tasks, page, 5);
+    ViewBag.Status = status;
+    ViewBag.Projects = new SelectList(_db.Projects, "Id", "Name", projectId);
+    return View(result);
   }
   [HttpGet]
   public IActionResult Create()
@@ -39,7 +54,6 @@ public class TasksController : Controller
 
     _db.Tasks.Add(task);
     await _db.SaveChangesAsync();
-
     TempData["Success"] = $"Đã thêm công việc {@task.Title}";
     return RedirectToAction("Index");
   }

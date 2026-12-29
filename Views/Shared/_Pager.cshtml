@@ -1,0 +1,60 @@
+@using Microsoft.AspNetCore.Mvc;
+@using Microsoft.EntityFrameworkCore.Metadata.Internal
+@model TaskManager.Models.IPagedResult;
+
+@if (Model.TotalPage > 1)
+{
+  var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+  var action = ViewContext.RouteData.Values["action"]?.ToString();
+  string PageUrl(int p)
+  {
+    var values = new RouteValueDictionary();
+    foreach (var kv in Context.Request.Query)
+    {
+      if (kv.Key != "page")
+      {
+        values[kv.Key] = kv.Value.ToString();
+      }
+    }
+    values["page"] = p;
+    return Url.Action(action, controller, values) ?? "#";
+  }
+
+  var start = Math.Max(1, (Model.Page - 1) * Model.PageSize);
+  var end = Math.Min(Model.TotalItems, Model.Page * Model.PageSize);
+  <footer class="table-footer">
+    <span>Hiển thị @start–@end trong @Model.TotalItems bản ghi</span>
+    <div class="pagination">
+      @if (Model.Page != 1)
+      {
+        <a href="@(PageUrl(@Math.Max(1, Model.Page - 1)))" class="btn btn-sm">
+          <img class="ui-icon" src="/glass/images/icons/left.svg" alt="">
+          <span oncanplaythrough="page-button-label">Trước</span>
+        </a>
+
+      }
+      else
+      {
+        <button class="btn btn-sm" disabled>
+          <img class="ui-icon" src="/glass/images/icons/left.svg" alt="">
+          <span oncanplaythrough="page-button-label">Trước</span>
+        </button>
+      }
+      <span class="page-count">@Model.Page / @Model.TotalPage</span>
+      @if (Model.Page != Model.TotalPage)
+      {
+        <a href="@(PageUrl(Math.Min(Model.TotalPage, Model.Page + 1)))" class="btn btn-sm">
+          <img class="ui-icon" src="/glass/images/icons/right.svg" alt="">
+          <span oncanplaythrough="page-button-label">Sau</span>
+        </a>
+      }
+      else
+      {
+        <button class="btn btn-sm" disabled>
+          <img class="ui-icon" src="/glass/images/icons/right.svg" alt="">
+          <span oncanplaythrough="page-button-label">Sau</span>
+        </button>
+      }
+    </div>
+  </footer>
+}

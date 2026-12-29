@@ -1,6 +1,111 @@
-﻿@{
-ViewData["Title"] = "Trang chủ";
+﻿@model TaskManager.Models.TaskItem;
+@using TaskManager.Models
+@{
+  ViewData["Title"] = "Trang chủ";
 }
-<div class="glass-card">
-  <p>Khung giao diện mới đã chạy</p>
-</div>
+
+
+<form asp-action="Index" method="get" class="toolbar">
+  <div class="metric-grid">
+    <article class="glass-card metric">
+      <div class="metric-label">
+        Công việc đang thực hiện
+        <span class="metric-icon">
+          <img class="ui-icon" src="~/glass/images/icons/receipt.svg" />
+        </span>
+        <strong>
+          <span class="fx-value-counter">12</span>
+        </strong>
+      </div>
+    </article>
+    <article class="glass-card metric">
+      <div class="metric-label">
+        Công việc đã hoàn thành
+        <span class="metric-icon">
+          <img class="ui-icon" src="~/glass/images/icons/bell.svg" />
+        </span>
+        <strong>
+          <span class="fx-value-counter">9</span>
+        </strong>
+      </div>
+    </article>
+    <article class="glass-card metric">
+      <div class="metric-label error">
+        Công việc quá hạn
+        <span class="metric-icon">
+          <img class="ui-icon" src="~/glass/images/icons/ban.svg" />
+        </span>
+        <strong>
+          <span class="fx-value-counter">12</span>
+        </strong>
+      </div>
+    </article>
+  </div>
+  <section class="glass-card table-shell paginated-panel" aria-label="Công việc">
+    @if (!Model.Items.Any() && hasFilter)
+    {
+      <div class="empty-state">
+        <img class="ui-icon" src="~/glass/images/icons/list.svg" alt="">
+        <h3>Không tìm thấy công việc phù hợp</h3>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Hủy lọc</a>
+      </div>
+    }
+    else if (!Model.Items.Any())
+    {
+      <div class="empty-state">
+        <img class="ui-icon" src="~/glass/images/icons/list.svg" alt="">
+        <h3>Chưa có công việc nào</h3>
+        <p>Bấm "Thêm công việc" để tạo công việc đầu tiên.</p>
+      </div>
+    }
+    else
+    {
+      <div class="table-scroll paginated-scroll" role="region" aria-label="Danh sách công việc" tabindex="0">
+        <table class="data-table has-action-column" style="min-width:680px;">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tiêu đề</th>
+              <th>Dự án</th>
+              <th>Trạng thái</th>
+              <th>Hạn chót</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @foreach (var t in Model.Items)
+            {
+              var (color, text) = t.Status switch
+              {
+                WorkStatus.Done => ("green", "Hoàn thành"),
+                WorkStatus.Doing => ("blue", "Đang làm"),
+                _ => ("slate", "Cần làm")
+              };
+              <tr>
+                <td>@t.Id</td>
+                <td>@t.Title</td>
+                <td>@t.Project?.Name</td>
+                <td><span class="badge @color"><i class="status-dot" aria-hidden="true"></i>@text</span></td>
+                <td>@(t.DueDate?.ToString("dd/MM/yyyy"))</td>
+                <td>
+                  <div class="row-actions">
+                    <a asp-action="Edit" asp-route-id="@t.Id" class="icon-btn" title="Sửa" aria-label="Sửa">
+                      <img class="ui-icon" src="~/glass/images/icons/edit.svg" alt="">
+                    </a>
+                    <form asp-action="Delete" asp-route-id="@t.Id" method="post"
+                          onsubmit="return confirm('Xóa công việc này ?');">
+                      <button type="submit" class="icon-btn danger" title="Xóa" aria-label="Xóa">
+                        <img class="ui-icon" src="~/glass/images/icons/trash.svg" alt="">
+                      </button>
+                    </form>
+                  </div>
+
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <partial name="_Pager" class="Model" />
+    }
+  </section>
